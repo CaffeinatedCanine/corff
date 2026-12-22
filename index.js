@@ -21,6 +21,10 @@ const {
   setupLogger,
 } = require("./logger/index.js");
 const drafts = require("./automation/drafts");
+const { getBotCredentials } = require("./utils/botEnv");
+
+const { env, token } = getBotCredentials();
+console.log(`Starting in "${env}" mode.`);
 
 const client = new Client({
   intents: [
@@ -153,4 +157,4 @@ client.on("messageDelete", (message) => {
   logMessageDelete(message);
 });
 
-client.login(process.env.TOKEN);
+client.login(token);

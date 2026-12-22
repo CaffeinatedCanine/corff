@@ -7,6 +7,9 @@ const path = require("node:path");
 const commands = [];
 const foldersPath = path.join(__dirname, "commands");
 const commandFolders = fs.readdirSync(foldersPath);
+const { getBotCredentials } = require("./utils/botEnv");
+
+const { token, clientId } = getBotCredentials();
 
 for (const folder of commandFolders) {
   const commandsPath = path.join(foldersPath, folder);
@@ -26,7 +29,7 @@ for (const folder of commandFolders) {
   }
 }
 
-const rest = new REST().setToken(process.env.TOKEN);
+const rest = new REST().setToken(token);
 
 (async () => {
   try {
@@ -35,10 +38,9 @@ const rest = new REST().setToken(process.env.TOKEN);
     );
 
     // Fully replaces the bot's global command set
-    const data = await rest.put(
-      Routes.applicationCommands(process.env.CLIENT_ID),
-      { body: commands },
-    );
+    const data = await rest.put(Routes.applicationCommands(clientId), {
+      body: commands,
+    });
 
     console.log(
       `Successfully reloaded ${data.length} global application (/) commands.`,
